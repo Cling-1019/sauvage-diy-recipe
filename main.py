@@ -20,12 +20,20 @@ RECIPE = (
 )
 
 
+# The competition gate: the entry must be 1-1000 UTF-8 chars.
+GATE_MIN_CHARS = 1
+GATE_MAX_CHARS = 1000
+
+
 def main():
+    chars = len(RECIPE)
+    if not (GATE_MIN_CHARS <= chars <= GATE_MAX_CHARS):
+        raise SystemExit(f"entry is {chars} chars, outside the 1-1000 gate")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(RECIPE)
     print(RECIPE)
-    print("chars:", len(RECIPE))
+    print("chars:", chars)
 
 
 if __name__ == "__main__":
